@@ -1,0 +1,1 @@
+Chcę stworzyć interaktywne naturalne realistyczne środowisko 3D - kiwające się trawy, drzewa z liśćmi, realistyczne modele kory, powierzhni liści, parametrycznie generowane kształty, złożony silnik fizyczny. Chcę aby to było jak najbardziej realistyczne i interaktywne. 
