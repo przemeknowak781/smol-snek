@@ -7,11 +7,14 @@ function App() {
   return (
     <>
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         shadows
+        gl={{ antialias: false, powerPreference: 'high-performance' }}
         camera={{
           position: [8, 4.8, 10],
-          fov: 38,
+          fov: 48,
+          near: 0.1,
+          far: 200,
         }}
       >
         <color attach="background" args={['#b8c8b2']} />
@@ -30,7 +33,7 @@ function App() {
           </div>
         </div>
         <div className="status-panel">
-          Procedural meadow, wind-driven foliage, seeded trees
+          WASD &middot; wąż skręca płynnie &middot; Shift sprint
         </div>
       </div>
     </>

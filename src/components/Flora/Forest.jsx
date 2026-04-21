@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import ProceduralTree from './ProceduralTree'
 import { sampleTerrainHeight } from '../Terrain'
 
-function createForestLayout() {
+export function createForestLayout() {
   return [
     { scale: 1.15, seed: 12, x: -8, z: -4 },
     { scale: 0.95, seed: 21, x: -5, z: 7 },
@@ -13,6 +13,8 @@ function createForestLayout() {
     { scale: 0.72, seed: 91, x: 4, z: 9 },
   ]
 }
+
+export const FOREST_TREE_XZ = createForestLayout().map((t) => [t.x, t.z])
 
 export default function Forest() {
   const trees = useMemo(

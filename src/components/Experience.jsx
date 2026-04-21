@@ -1,22 +1,18 @@
-import { Cloud, ContactShadows, Environment, OrbitControls, Sky } from '@react-three/drei'
+import { Cloud, Environment, Sky } from '@react-three/drei'
+import { Physics } from '@react-three/rapier'
 import GrassField from './Flora/GrassField'
 import Forest from './Flora/Forest'
 import Lights from './Lights'
 import Terrain from './Terrain'
+import SnakeBody from '../creature/SnakeBody'
+import LandmarkScatter from '../landmarks/LandmarkScatter'
+import { FOREST_TREE_XZ } from './Flora/Forest'
+import PostFX from './PostFX'
 
 export default function Experience() {
   return (
     <>
-      <fog attach="fog" args={['#9bb69c', 16, 48]} />
-
-      <OrbitControls
-        makeDefault
-        enableDamping
-        maxDistance={28}
-        maxPolarAngle={Math.PI * 0.48}
-        minDistance={6}
-        target={[0, 2.2, 0]}
-      />
+      <fog attach="fog" args={['#9bb69c', 18, 52]} />
 
       <Lights />
 
@@ -34,27 +30,32 @@ export default function Experience() {
       <Cloud
         bounds={[18, 6, 10]}
         color="#f6f6ef"
-        opacity={0.16}
-        position={[-8, 10, -12]}
-        segments={24}
-        speed={0.08}
-        volume={16}
+        opacity={0.14}
+        position={[-8, 11, -12]}
+        segments={12}
+        speed={0.06}
+        volume={8}
       />
       <Cloud
         bounds={[14, 4, 10]}
         color="#ffffff"
-        opacity={0.12}
-        position={[9, 12, -16]}
-        segments={20}
-        speed={0.06}
-        volume={12}
+        opacity={0.1}
+        position={[9, 13, -16]}
+        segments={10}
+        speed={0.04}
+        volume={6}
       />
 
-      <Terrain />
-      <GrassField />
-      <Forest />
+      <Physics gravity={[0, -16, 0]}>
+        <Terrain />
+        <Forest />
+        <SnakeBody />
+      </Physics>
 
-      <ContactShadows blur={2.8} far={9} opacity={0.28} position={[0, 0.2, 0]} scale={26} />
+      <GrassField />
+      <LandmarkScatter treePositions={FOREST_TREE_XZ} />
+
+      <PostFX />
     </>
   )
 }

@@ -13,6 +13,8 @@ To achieve the level of realism and complexity described in `init.md`, we use a 
 | **Material & Shader Tech** | Creating hyper-realistic PBR materials, custom shaders for bark/leaves, and textures. | [materials.md](./agents/materials.md) |
 | **Physics & Interaction Lead** | Integration of the physics engine (Rapier), player movement, and interactivity. | [physics.md](./agents/physics.md) |
 | **Optimization & Polish Expert** | Post-processing, performance optimization (LOD, instancing), and UX polish. | [polish.md](./agents/polish.md) |
+| **Creature Rig Specialist** | Parametric worm/snake character with Verlet spine, slither locomotion, and scale shader. | [creature.md](./agents/creature.md) |
+| **Landmark & Ground Detail Specialist** | 30+ parametric ground details (tufts, rocks, fungi, logs) scattered with terrain-aware rules, merged per type. | [landmark.md](./agents/landmark.md) |
 
 ## Pipeline Execution Flow
 
